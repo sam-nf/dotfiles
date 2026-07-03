@@ -82,7 +82,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
 require "ayu".colorscheme()
 require "mason".setup()
-require "mason-lspconfig".setup()
+local lsps = { "lua_ls", "bashls", "jsonls", "yamlls", "zls", "autotools_ls", "terraformls", "clangd" }
+require "mason-lspconfig".setup({
+  ensure_installed = lsps,
+})
 require "nvim-treesitter".setup()
 local treesitter_langs = { "lua", "vim", "go", "hcl", "python", "yaml", "c", "javascript", "zig", "odin", "typescript" }
 require("nvim-treesitter").install(treesitter_langs)
@@ -114,7 +117,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   group = format_sync_grp,
 })
 
-vim.lsp.enable({ "lua_ls", "bashls", "jsonls", "yamlls", "zls", "autotools_ls", "terraformls", "clangd" })
+vim.lsp.enable(lsps)
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
