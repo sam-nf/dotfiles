@@ -1,9 +1,5 @@
 {
   "plugins": {
-    "augment.vim": {
-      "rev": "71f49befb94d3ddcf42220d640e892bd025dda5d",
-      "src": "https://github.com/augmentcode/augment.vim"
-    },
     "fzf-lua": {
       "rev": "09880d502bc76f1e025fdbdcaeff44650f7ea78a",
       "src": "https://github.com/ibhagwan/fzf-lua"
