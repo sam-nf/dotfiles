@@ -60,15 +60,15 @@ end
 vim.diagnostic.config({ jump = { on_jump = on_jump } })
 
 vim.pack.add({
-  "https://github.com/Shatur/neovim-ayu" ,
-  "https://github.com/nvim-treesitter/nvim-treesitter" ,
-  "https://github.com/neovim/nvim-lspconfig" ,
-  "https://github.com/mason-org/mason.nvim" ,
-  "https://github.com/mason-org/mason-lspconfig.nvim" ,
-  "https://github.com/ibhagwan/fzf-lua" ,
-  "https://github.com/ibhagwan/fzf-lua" ,
-  "https://github.com/stevearc/oil.nvim" ,
-  "https://github.com/ray-x/go.nvim" ,
+  "https://github.com/Shatur/neovim-ayu",
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/mason-org/mason.nvim",
+  "https://github.com/mason-org/mason-lspconfig.nvim",
+  "https://github.com/ibhagwan/fzf-lua",
+  "https://github.com/ibhagwan/fzf-lua",
+  "https://github.com/stevearc/oil.nvim",
+  "https://github.com/ray-x/go.nvim",
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
@@ -83,10 +83,12 @@ vim.api.nvim_create_autocmd('LspAttach', {
 require "ayu".colorscheme()
 require "mason".setup()
 require "mason-lspconfig".setup()
-require "nvim-treesitter.configs".setup({
-  ensure_installed = { "lua", "vim", "go", "hcl", "python", "yaml", "c" },
-  highlight = { enable = true },
-  auto_install = true,
+require "nvim-treesitter".setup()
+local treesitter_langs = { "lua", "vim", "go", "hcl", "python", "yaml", "c", "javascript", "zig", "odin", "typescript" }
+require("nvim-treesitter").install(treesitter_langs)
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = treesitter_langs,
+  callback = function() vim.treesitter.start() end,
 })
 require "fzf-lua".setup()
 require("oil").setup({
